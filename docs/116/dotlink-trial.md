@@ -1,6 +1,6 @@
 # 116 dotlink 接入（现为 unrestricted）
 
-当前声明与升级验收约定见文末 v0.17.1 章节；下文早期记录保留历史语境。
+当前声明与升级验收约定见文末 v0.17.9 章节；下文早期记录保留历史语境。
 
 初次部署版本 v0.14.3，commit `84cd9b7cbda48e327e15781c771e162fb8820ae7`。
 本次配置位于独立 worktree，基于已核实的 remote main `475a41285afbbc76945e19e743a39eaa603ce5f6`。用户已创建并通过隐藏终端输入导入 runtime key，SOPS 加密与解密格式检查通过。已创建用户批准的隧道并完成系统切换，服务 enabled/running，日志确认 `Connected — ready`。
@@ -104,3 +104,20 @@ v0.17.1 的原生 staging 命令仍以 `-` 忽略复制失败；上游 main 已�
 `job_ack(job_id)` 双流释放测试。flake check、三个 Home Manager activation 求值、
 host-116 check、完整 toplevel 构建通过；dry-activate 只列出 dotlink 服务重启，
 kernel/kernel-modules 未变化。这些不等同于 ChatGPT 新 schema 或整机 reboot 已验收。
+
+## v0.17.9 更新与调用方适配
+
+116 固定官方 v0.17.9 x86_64 Linux 发布二进制，SHA-256 为
+`0a922a12e7d01940f409a76517cee374974fc9afcf2f47f2ad51d3c0f98de3a0`。
+保留现有 NixOS module、profile 生成、SOPS 凭据、权限范围及隧道；不跟踪上游 main。
+
+- OpenAI 隧道的每条 shell 命令最多 1500 秒（25 分钟），后台模式只让调用立即返回，
+  不提高执行上限。长构建应拆成可检查的小步骤；需要更久运行的任务应由主机服务管理，
+  不能只依赖远端 shell 的后台子进程。
+- Bash 是非登录 shell。显式设置命令所需环境，或直接使用项目的 `nix develop`；
+  不假定交互配置已加载。临时子进程用 `server & wait` 留在受管理的后台 job 内；
+  需要跨 shell 调用存活的服务以 systemd 管理，不用独立的 `server &`。
+- 解析 job 回执时接受省略的可选键、字符串 `signal`、独立的
+  `stdout_drain_incomplete` / `stderr_drain_incomplete`。判断成功以
+  `success` 和 `tree` 为准，不把 MCP 外层 `isError` 缺失或为 false 当成命令成功。
+  `job_ack(job_id)` 仍用于释放终态结果。
