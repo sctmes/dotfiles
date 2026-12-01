@@ -2,8 +2,8 @@
 
 ## Repo Scope
 
-This repository is the downstream NixOS management repo for SCTMES-owned hosts.
-At the moment it manages only host `116`, a headless GPU server.
+This repository manages SCTMES host configurations: the headless NixOS host
+`116` and the Apple Silicon Mac mini (`darwinConfigurations.macMini`).
 
 Treat changes here as operational infrastructure changes, not personal workstation tweaks.
 
@@ -52,7 +52,7 @@ Do not reintroduce long-lived mutable proxy files for steady-state Nix behavior.
 ## Key Constraints
 
 - Secrets must go through `sops-nix`. Do not commit plaintext secrets, tokens, private keys, subscription URLs, or generated secret material.
-- Scope changes surgically. This repo currently manages `.#116`; do not generalize for imaginary future hosts unless the user asks.
+- Scope changes surgically to the intended host. Keep 116 on NixOS and Mac mini on nix-darwin.
 - Prefer updating the declarative source of truth under `hosts/116/`, `homes/ysun/`, `scripts/`, `docs/`, `secrets/hosts/116.yaml`, and per-user SOPS files instead of applying long-lived manual fixes on the machine.
 - Preserve the headless operating model. Do not add GUI-only dependencies, desktop services, or steps that require local display access unless explicitly requested.
 - Host `116` is a multi-user SSH development server. Shared runtime needed by all SSH users belongs in system-level host modules under `hosts/116/`, not in one user's Home Manager profile or ad hoc shell startup workaround.
@@ -66,7 +66,7 @@ Do not reintroduce long-lived mutable proxy files for steady-state Nix behavior.
 - Diagnose network failures by fetch path: Nix substituters, GitHub release/direct fetches, npm registry or node-gyp, Cargo registries, and runtime proxies are separate paths and should not be collapsed into one generic proxy fix.
 - Long-term upstream direction: prefer a lighter reusable/headless flake boundary so headless downstream hosts do not see desktop-only upstream inputs in routine maintenance.
 - `scripts/install-116.nu` is the canonical install entrypoint. Keep examples aligned with `nu ./scripts/install-116.nu root@192.168.0.116 --proxy http://<lan-proxy>:<port>`.
-- System-level deployment flows in this repo are `nixos-rebuild` for an existing machine and `nixos-anywhere` via `scripts/install-116.nu` for fresh install or reprovisioning. Do not invent alternate deployment paths unless the repo is updated to support them.
+- For 116, use `nixos-rebuild` for maintenance and `nixos-anywhere` through `scripts/install-116.nu` for install. For Mac mini, use its locked nix-darwin configuration and the runbook in `hosts/mac-mini/README.md`.
 - Rebuild examples should target this flake explicitly, typically `sudo nixos-rebuild switch --flake .#116`.
 - Treat the system SSD as disposable during reinstall and `/data1` as the preserved data volume. Do not suggest workflows that rely on the old system SSD state surviving reinstall.
 - Changes are verified by the operator after rebuild or reinstall. If you cannot run a rebuild in the current environment, say so clearly instead of claiming full verification.

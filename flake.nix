@@ -1,5 +1,5 @@
 {
-  description = "SCTMES-managed NixOS hosts";
+  description = "SCTMES-managed hosts";
 
   inputs = {
     dotlink.url = "github:abird-ai/dotlink/07ca25feaece21857e02aa44462ce7fa7dde6af9";
@@ -12,6 +12,15 @@
       url = "github:nix-community/home-manager/release-26.05";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    home-manager-darwin = {
+      url = "github:nix-community/home-manager/release-26.05";
+      inputs.nixpkgs.follows = "nixpkgs-darwin";
+    };
+    nix-darwin = {
+      url = "github:nix-darwin/nix-darwin/nix-darwin-26.05";
+      inputs.nixpkgs.follows = "nixpkgs-darwin";
+    };
+    nixpkgs-darwin.url = "github:NixOS/nixpkgs/nixpkgs-26.05-darwin";
     impermanence.url = "github:nix-community/impermanence";
     sops-nix = {
       url = "github:Mic92/sops-nix";
@@ -102,6 +111,14 @@
             export COREPACK_HOME="''${COREPACK_HOME:-''${XDG_CACHE_HOME:-$HOME/.cache}/corepack/reactive-resume}"
           '';
         };
+      };
+
+      darwinConfigurations.macMini = inputs.nix-darwin.lib.darwinSystem {
+        specialArgs = { inherit inputs; };
+        modules = [
+          ./hosts/mac-mini/configuration.nix
+          inputs.home-manager-darwin.darwinModules.home-manager
+        ];
       };
 
       nixosConfigurations."116" = nixpkgs.lib.nixosSystem {
