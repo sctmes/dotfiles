@@ -23,7 +23,7 @@
         PubkeyAuthentication yes
         PasswordAuthentication no
         KbdInteractiveAuthentication no
-        AuthorizedKeysFile /etc/ssh/nix_authorized_keys.d/%u
+        AuthorizedKeysFile none
         DisableForwarding yes
       Match all
     '';
