@@ -8,11 +8,11 @@ let
   # 固定上游发布的静态二进制，避免在维护时编译 Rust/Cargo 闭包。
   dotlinkBinary = pkgs.stdenvNoCC.mkDerivation {
     pname = "dotlink-bin";
-    version = "0.17.1";
+    version = "0.17.9";
     src = pkgs.fetchurl {
-      url = "https://github.com/abird-ai/dotlink/releases/download/v0.17.1/dotlink-linux-x86_64";
-      name = "dotlink-linux-x86_64-0.17.1";
-      hash = "sha256-pG7e0FKbieIV43e4OZDQqJnruj5+PIBH7kbkbebwq2w=";
+      url = "https://github.com/abird-ai/dotlink/releases/download/v0.17.9/dotlink-linux-x86_64";
+      name = "dotlink-linux-x86_64-0.17.9";
+      hash = "sha256-CpIqEufQGUD0CadlF87jdJdPya/PL0fyrVHTwPmN46A=";
     };
     dontUnpack = true;
     dontStrip = true;
