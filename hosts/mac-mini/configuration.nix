@@ -23,6 +23,10 @@
   ];
   programs.zsh.enable = true;
 
+  security.sudo.extraConfig = ''
+    ysun ALL=(root) NOPASSWD: ALL
+  '';
+
   power.sleep = {
     computer = "never";
     display = 10;
