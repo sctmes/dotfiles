@@ -1,0 +1,38 @@
+# Mac mini
+
+这是 Mac mini 的声明式配置。nix-darwin 与 Home Manager 使用锁定的
+26.05 输入，与 116 的 Linux 输入分开。接电时禁用系统空闲自动睡眠，
+屏幕仍在 10 分钟后熄灭；不禁止手动睡眠，也不保证停电恢复。
+
+## Eon 调试
+
+- `lucca` 是独立的本地管理员（UID 502），保留现有 `ysun` 帐号。
+  SSH 仅接受 Lucca 已核验的公钥；不接收密码或交互认证，也不允许转发。
+  管理员账号不是对本机数据的安全隔离，不授予免密 sudo。
+- 本地桌面登录/管理员密码由操作人单独录入，不进 Git、Nix store 或日志。
+  测试窗口、键盘和录屏时切到独立桌面；辅助功能和录屏授权须按测试实际
+  需要由本机操作人同意。不要设置管理员自动登录或授予远程 SSH Full Disk Access。
+- 先从局域网验证，再建立单独可撤销的远程入口；本配置不改路由器、
+  116 或 Tailscale 策略。关闭入口和移除公钥后，也须终止已经建立的会话；
+  如需停用调试账号，先备份测试文件并显式撤销管理组成员身份。
+
+## 操作与验收
+
+用 Mac 本机的管理员终端在已经审查的干净 checkout 上先构建再激活：
+
+```nushell
+nix build --no-update-lock-file .#darwinConfigurations.macMini.system
+sudo darwin-rebuild switch --flake .#macMini
+```
+
+使用同一锁定 checkout 以保留正常的系统代际及回滚能力，不要另外运行手写的 pmset。
+激活后验证 `pmset -g custom`、`id lucca`、SSH 实际生效规则和原有
+`ysun` 登录，再由 Lucca 用私钥试登。CLI 连接不等于 GUI 回归已通过。
+
+## 本地 LLM 参考
+
+`llm.nix` 保留原草稿的 llama.cpp b10964 和固定哈希的
+Qwen3.8-27B-GSQ-RCO-IQ3_XXS 模型，单槽位、16K context，仅监听
+`127.0.0.1:8080`。引擎是上游二进制，不是源码编译。现有 API 密钥
+由运行环境提供，路径是 `/var/lib/local-llm/api-key`；仓库不含密钥。
+保留既有服务定义不代表本次验收了模型、Metal 性能或公网集成。
