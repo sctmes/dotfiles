@@ -1,4 +1,4 @@
-{ inputs, ... }:
+{ inputs, lib, ... }:
 
 {
   nixpkgs.hostPlatform = "aarch64-darwin";
@@ -11,6 +11,10 @@
   nix.settings.experimental-features = [
     "nix-command"
     "flakes"
+  ];
+
+  nix.settings.trusted-users = lib.mkAfter [
+    "lucca"
   ];
 
   system.primaryUser = "ysun";
