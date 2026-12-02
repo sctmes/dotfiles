@@ -9,6 +9,9 @@
 - `lucca` 是独立的本地管理员（UID 502），保留现有 `ysun` 帐号。
   SSH 仅接受 Lucca 已核验的公钥；不接收密码或交互认证，也不允许转发。
   管理员账号不是对本机数据的安全隔离，不授予免密 sudo。
+- 经确认，仅在这台 Mac 上将 `lucca` 加入 Nix `trusted-users`，
+  让 Eon 构建可以选择自己的二进制缓存。Nix daemon 权限近似 root，
+  不限于 Eon；这不是对 sudoers、SSH 或 116 的改动。
 - `ysun` 可免密作为 root 运行 sudo，供 116 管理这台 Mac。
   此规则对 Mac 上 `ysun` 的所有登录和进程生效，不限于 116。
   `lucca` 不继承此规则。
