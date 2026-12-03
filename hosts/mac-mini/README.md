@@ -12,6 +12,7 @@
 - 经确认，仅在这台 Mac 上将 `lucca` 加入 Nix `trusted-users`，
   让 Eon 构建可以选择自己的二进制缓存。Nix daemon 权限近似 root，
   不限于 Eon；这不是对 sudoers、SSH 或 116 的改动。
+- Mac 允许 Eon flake 使用公开的 Eon Cachix 地址及其签名公钥，不把它加入默认缓存列表，也不关闭签名校验。仅当缓存已发布当前锁定版本的 Apple Silicon 产物时，才可跳过对应的本地编译。
 - `ysun` 可免密作为 root 运行 sudo，供 116 管理这台 Mac。
   此规则对 Mac 上 `ysun` 的所有登录和进程生效，不限于 116。
   `lucca` 不继承此规则。
