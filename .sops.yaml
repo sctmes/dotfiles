@@ -1,6 +1,11 @@
 keys:
   - &admin_ysun age176uhkwuqd5ry737n7lqkc8mclmdrzsdvn2hen9g27les6m3uxf8qc88s2q
 creation_rules:
+  - path_regex: ^secrets/hosts/mac-mini/mihomo.yaml$
+    key_groups:
+      - age:
+          - *admin_ysun
+          - age1vn8znztxpfluj4uzh4wux34wfn8zla9nzt3zl7vrm0wvxwvevvkqrm3f7n
   - path_regex: secrets/.*
     key_groups:
       - age:

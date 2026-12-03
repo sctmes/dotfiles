@@ -118,6 +118,7 @@
         modules = [
           ./hosts/mac-mini/configuration.nix
           inputs.home-manager-darwin.darwinModules.home-manager
+          sops-nix.darwinModules.sops
         ];
       };
 
