@@ -18,6 +18,13 @@
     "lucca"
   ];
 
+  nix.settings.trusted-substituters = lib.mkAfter [
+    "https://eon-yazelix.cachix.org"
+  ];
+  nix.settings.extra-trusted-public-keys = lib.mkAfter [
+    "eon-yazelix.cachix.org-1:kPIp7u0Gjoz0GNzmRqeaqs798vU2raSOUpK+3xi7oK0="
+  ];
+
   system.primaryUser = "ysun";
   system.stateVersion = 6;
   system.configurationRevision = inputs.self.rev or null;
