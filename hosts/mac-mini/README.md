@@ -42,3 +42,13 @@ Qwen3.8-27B-GSQ-RCO-IQ3_XXS 模型，单槽位、16K context，仅监听
 `127.0.0.1:8080`。引擎是上游二进制，不是源码编译。现有 API 密钥
 由运行环境提供，路径是 `/var/lib/local-llm/api-key`；仓库不含密钥。
 保留既有服务定义不代表本次验收了模型、Metal 性能或公网集成。
+
+## GitHub 下载
+
+Mihomo 由 launchd 启动，只监听 `127.0.0.1:17890`。Nix daemon 的
+GitHub 下载经过该代理；其他域名直连，Nix 官方缓存和 Cachix 不依赖本地代理。
+不修改 macOS 系统代理、DNS 或 TUN，也不向局域网开放端口。命令行直接
+下载 GitHub 文件时可用 `eon-net curl ...`，需要同样代理环境的命令可用
+`eon-net <command>`。代理凭据由 Mac 的 SSH 主机密钥解密，由 sops-nix
+渲染为仅 root 可读的运行时配置，不进 Nix store。Mac 重装更换主机密钥后，
+需要更新对应 SOPS 收件人。

@@ -6,6 +6,7 @@
   imports = [
     ./llm.nix
     ./lucca.nix
+    ./proxy.nix
   ];
 
   nix.settings.experimental-features = [
