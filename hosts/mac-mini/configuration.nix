@@ -41,7 +41,7 @@
 
   power.sleep = {
     computer = "never";
-    display = 10;
+    display = "never";
   };
 
   home-manager = {
