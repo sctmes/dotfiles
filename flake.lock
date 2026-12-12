@@ -1033,11 +1033,11 @@
         "systems": "systems_3"
       },
       "locked": {
-        "lastModified": 1796604418,
-        "narHash": "sha256-1zBbc8D1ZU+CZdwH2yO8e3rYrkAj2EnI3JDThr9qYpU=",
+        "lastModified": 1797070823,
+        "narHash": "sha256-/B+y7dI1eHfbuZ7MEiYqpQCgeBhGR4QiaCD9+ceXsrM=",
         "owner": "numtide",
         "repo": "llm-agents.nix",
-        "rev": "3d1aa2959243879016500dbbb65276a96a1f0155",
+        "rev": "58a16a31ac76f5b75393c8351f836236ea570650",
         "type": "github"
       },
       "original": {
@@ -1297,11 +1297,11 @@
     },
     "nixpkgs_7": {
       "locked": {
-        "lastModified": 1796122893,
-        "narHash": "sha256-yWdn0ZJynCd2MH6Phnh4CBRNBgvkEQt07eGAvPh0yQ8=",
+        "lastModified": 1796459985,
+        "narHash": "sha256-AZFmkgxVzf8pAhn1IBXYyU2NJbHI5o0zg+6ptEIfHbA=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "0239e8531fa85b5e6c75eb4bac462c20a9aae230",
+        "rev": "81aaf405385a4a2b475fa9983647adf5e057f87b",
         "type": "github"
       },
       "original": {
@@ -1887,11 +1887,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796628284,
-        "narHash": "sha256-X3PYpDcFaaEhA8y46kLJQlzF+hEsven1NKv81QYeve8=",
+        "lastModified": 1797077191,
+        "narHash": "sha256-Z/8c16Cgv3a7zVB5XYmS3CcAO4bko6GMT/evKWJJsQw=",
         "owner": "bioinformatist",
         "repo": "dotfiles",
-        "rev": "db6c166aa8bfd80d74039263c93fd6102f49b647",
+        "rev": "ba328107b58a85eb79768eea451bf7ca95219c4a",
         "type": "github"
       },
       "original": {
