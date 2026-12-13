@@ -15,6 +15,9 @@
 
 已有主机的日常维护、rebuild 和重装说明见对应主机文档；当前可参考 [docs/116/README.md](./docs/116/README.md)。
 
+KUN 的[裸机底座](./modules/kun/README.md)由私有部署仓库锁定并组装；
+它不随本仓库的主机 rebuild 激活，不放现场网络、凭据或业务拓扑。
+
 ## 维护和版本来源
 
 依赖更新通过人工 PR 审查；Renovate 已禁用，不再自动创建更新或自动合并。
