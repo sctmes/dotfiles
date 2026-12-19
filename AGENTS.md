@@ -5,7 +5,7 @@
 This repository manages SCTMES host configurations: the headless NixOS host
 `116` and the Apple Silicon Mac mini (`darwinConfigurations.macMini`).
 
-KUN's [bare-metal base](modules/kun/README.md) is a source module for the private
+KUN's [bare-metal base](modules/kun/README.md) is a source module for the public
 deployment repository, not a managed host. Keep it independent of the managed
 hosts, and keep site data, credentials and workload topology out of it.
 
