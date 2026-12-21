@@ -1033,11 +1033,11 @@
         "systems": "systems_3"
       },
       "locked": {
-        "lastModified": 1797070823,
-        "narHash": "sha256-/B+y7dI1eHfbuZ7MEiYqpQCgeBhGR4QiaCD9+ceXsrM=",
+        "lastModified": 1797811763,
+        "narHash": "sha256-5RvEbzgsGxak6qegalQ9cw4s8y3rFUfz18P1G70m1Gk=",
         "owner": "numtide",
         "repo": "llm-agents.nix",
-        "rev": "58a16a31ac76f5b75393c8351f836236ea570650",
+        "rev": "5a567e45e3b8f99f4d25e4f53649c20dfbcbaa07",
         "type": "github"
       },
       "original": {
@@ -1297,11 +1297,11 @@
     },
     "nixpkgs_7": {
       "locked": {
-        "lastModified": 1796459985,
-        "narHash": "sha256-AZFmkgxVzf8pAhn1IBXYyU2NJbHI5o0zg+6ptEIfHbA=",
+        "lastModified": 1797493581,
+        "narHash": "sha256-HMxPvn+E8xe2pPmMSAfY5wTMsLiTMo8adcwFCTZ0T9A=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "81aaf405385a4a2b475fa9983647adf5e057f87b",
+        "rev": "1e69be93f90631933f1b6cb823bc985c152d2575",
         "type": "github"
       },
       "original": {
@@ -1417,6 +1417,22 @@
         "owner": "Yazelix",
         "repo": "nova-helix-file-watcher",
         "rev": "ffe02646ec291f869025d55cb9f01ee9bd061f94",
+        "type": "github"
+      }
+    },
+    "nur": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1797497618,
+        "narHash": "sha256-xkittoCEUkzD7zdJV3VEPbXoTrvYVc7OlzwBaYoY1s4=",
+        "owner": "nix-community",
+        "repo": "NUR",
+        "rev": "708ca08300fc3dc47115efe9f10c680e0573beef",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nix-community",
+        "repo": "NUR",
         "type": "github"
       }
     },
@@ -1882,16 +1898,17 @@
           "nixpkgs"
         ],
         "noctalia-d2r": "noctalia-d2r",
+        "nur": "nur",
         "sops-nix": [
           "sops-nix"
         ]
       },
       "locked": {
-        "lastModified": 1797329445,
-        "narHash": "sha256-Sn/qhO7N01ufrFiDlkFLKiPkId50+UvUuUTLyo6SYKk=",
+        "lastModified": 1797832909,
+        "narHash": "sha256-iZ1jnf6Q+oPY/t+ffWWkBTV1zz/5Ypn6DwyDMsc4lvU=",
         "owner": "bioinformatist",
         "repo": "dotfiles",
-        "rev": "786da9ddc50481a7c3d0e4a56f451c162c78370a",
+        "rev": "658819cbca61781d256e5034e955444d745238b2",
         "type": "github"
       },
       "original": {
