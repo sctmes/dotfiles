@@ -100,11 +100,11 @@
         "stop-slop": "stop-slop"
       },
       "locked": {
-        "lastModified": 1797328847,
-        "narHash": "sha256-JKXfCngyWpQTvcwq+c2jnk/ZS+dTCG2xTWvJH6hYiqs=",
+        "lastModified": 1798271626,
+        "narHash": "sha256-dbVuWT85GlboBnUk6Kudue/NUFfFRpBJFNhEbksGKu8=",
         "owner": "bioinformatist",
         "repo": "codex-base",
-        "rev": "75d68234d5a1ccff751ed4eb42eb861bbfb90320",
+        "rev": "dc11e0dcff55875dd5670f2c0960e5c1ef3811fa",
         "type": "github"
       },
       "original": {
@@ -399,6 +399,28 @@
     },
     "flake-parts_3": {
       "inputs": {
+        "nixpkgs-lib": [
+          "upstream",
+          "steam-config-nix",
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1790898470,
+        "narHash": "sha256-zTwuwezD0w3hpga6a6P8emidzAZFyWqlNeRBlpWOOl8=",
+        "owner": "hercules-ci",
+        "repo": "flake-parts",
+        "rev": "024633cd702b10285db5cb19b40ad48d2399ba60",
+        "type": "github"
+      },
+      "original": {
+        "owner": "hercules-ci",
+        "repo": "flake-parts",
+        "type": "github"
+      }
+    },
+    "flake-parts_4": {
+      "inputs": {
         "nixpkgs-lib": "nixpkgs-lib_2"
       },
       "locked": {
@@ -415,7 +437,7 @@
         "type": "github"
       }
     },
-    "flake-parts_4": {
+    "flake-parts_5": {
       "inputs": {
         "nixpkgs-lib": "nixpkgs-lib_3"
       },
@@ -435,7 +457,7 @@
     },
     "flake-utils": {
       "inputs": {
-        "systems": "systems_6"
+        "systems": "systems_7"
       },
       "locked": {
         "lastModified": 1731533236,
@@ -1033,11 +1055,11 @@
         "systems": "systems_3"
       },
       "locked": {
-        "lastModified": 1797811763,
-        "narHash": "sha256-5RvEbzgsGxak6qegalQ9cw4s8y3rFUfz18P1G70m1Gk=",
+        "lastModified": 1798005831,
+        "narHash": "sha256-gaPLc/7SJkIJR/NrV0jOzdv34BibU25ZNK+mPVDHaYA=",
         "owner": "numtide",
         "repo": "llm-agents.nix",
-        "rev": "5a567e45e3b8f99f4d25e4f53649c20dfbcbaa07",
+        "rev": "a7cc4e451d4494c02eb2e1e544a9f6458723e25f",
         "type": "github"
       },
       "original": {
@@ -1495,10 +1517,10 @@
     },
     "recording-mars": {
       "inputs": {
-        "flake-parts": "flake-parts_4",
+        "flake-parts": "flake-parts_5",
         "nixpkgs": "nixpkgs_10",
         "rust-overlay": "rust-overlay_4",
-        "systems": "systems_5"
+        "systems": "systems_6"
       },
       "locked": {
         "lastModified": 1786291144,
@@ -1517,13 +1539,13 @@
     },
     "rio": {
       "inputs": {
-        "flake-parts": "flake-parts_3",
+        "flake-parts": "flake-parts_4",
         "nixpkgs": [
           "yazelix",
           "nixpkgs"
         ],
         "rust-overlay": "rust-overlay_2",
-        "systems": "systems_4"
+        "systems": "systems_5"
       },
       "locked": {
         "lastModified": 1788988968,
@@ -1770,6 +1792,30 @@
         "type": "github"
       }
     },
+    "steam-config-nix": {
+      "inputs": {
+        "flake-parts": "flake-parts_3",
+        "nixpkgs": [
+          "upstream",
+          "nixpkgs"
+        ],
+        "systems": "systems_4"
+      },
+      "locked": {
+        "lastModified": 1798447349,
+        "narHash": "sha256-2eRoCd3ei2RJg13FwAWelrMV0HRmb3DoSFCqfaV/2wg=",
+        "owner": "bioinformatist",
+        "repo": "steam-config-nix",
+        "rev": "86403bb73abd3b6de70086ed36fb42fa3bd2dd72",
+        "type": "github"
+      },
+      "original": {
+        "owner": "bioinformatist",
+        "repo": "steam-config-nix",
+        "rev": "86403bb73abd3b6de70086ed36fb42fa3bd2dd72",
+        "type": "github"
+      }
+    },
     "stop-slop": {
       "flake": false,
       "locked": {
@@ -1835,16 +1881,16 @@
     },
     "systems_4": {
       "locked": {
-        "lastModified": 1681028828,
-        "narHash": "sha256-Vy1rq5AaRuLzOxct8nz4T6wlgyUR7zLU309k9mBC768=",
+        "lastModified": 1680978846,
+        "narHash": "sha256-Gtqg8b/v49BFDpDetjclCYXm8mAnTrUzR0JnE2nv5aw=",
         "owner": "nix-systems",
-        "repo": "default",
-        "rev": "da67096a3b9bf56a91d16901293e51ba5b49a27e",
+        "repo": "x86_64-linux",
+        "rev": "2ecfcac5e15790ba6ce360ceccddb15ad16d08a8",
         "type": "github"
       },
       "original": {
         "owner": "nix-systems",
-        "repo": "default",
+        "repo": "x86_64-linux",
         "type": "github"
       }
     },
@@ -1864,6 +1910,21 @@
       }
     },
     "systems_6": {
+      "locked": {
+        "lastModified": 1681028828,
+        "narHash": "sha256-Vy1rq5AaRuLzOxct8nz4T6wlgyUR7zLU309k9mBC768=",
+        "owner": "nix-systems",
+        "repo": "default",
+        "rev": "da67096a3b9bf56a91d16901293e51ba5b49a27e",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nix-systems",
+        "repo": "default",
+        "type": "github"
+      }
+    },
+    "systems_7": {
       "locked": {
         "lastModified": 1681028828,
         "narHash": "sha256-Vy1rq5AaRuLzOxct8nz4T6wlgyUR7zLU309k9mBC768=",
@@ -1901,14 +1962,15 @@
         "nur": "nur",
         "sops-nix": [
           "sops-nix"
-        ]
+        ],
+        "steam-config-nix": "steam-config-nix"
       },
       "locked": {
-        "lastModified": 1797832909,
-        "narHash": "sha256-iZ1jnf6Q+oPY/t+ffWWkBTV1zz/5Ypn6DwyDMsc4lvU=",
+        "lastModified": 1798449924,
+        "narHash": "sha256-C0+Wso4VUXLLY/9NaliEJm5Pt3KbcYw4sBauxSQXRiw=",
         "owner": "bioinformatist",
         "repo": "dotfiles",
-        "rev": "658819cbca61781d256e5034e955444d745238b2",
+        "rev": "92fe0f4b6a94ba658f7a34720b320211c8274e54",
         "type": "github"
       },
       "original": {
